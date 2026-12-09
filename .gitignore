@@ -1,0 +1,4 @@
+installer/windows/payload/*.jar
+installer/windows/GDG-Minecraft-Setup.exe
+dist/
+*.log

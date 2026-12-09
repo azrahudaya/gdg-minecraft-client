@@ -1,0 +1,64 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+
+      - name: Fetch payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force installer/windows/payload | Out-Null
+          Invoke-WebRequest -Uri "https://maven.fabricmc.net/net/fabricmc/fabric-installer/1.1.2/fabric-installer-1.1.2.jar" -OutFile "installer/windows/payload/fabric-installer.jar"
+          Invoke-WebRequest -Uri "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar" -OutFile "installer/windows/payload/packwiz-installer-bootstrap.jar"
+
+      - name: Build installer
+        working-directory: installer/windows
+        run: '& "C:\Program Files (x86)\NSIS\makensis.exe" installer.nsi'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: installer/windows/GDG-Minecraft-Setup.exe
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/windows/GDG-Minecraft-Setup.exe
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp installer/linux/install.sh dist/
+          chmod +x dist/install.sh
+          cd dist && zip -r ../gdg-minecraft-linux.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-zip
+          path: gdg-minecraft-linux.zip
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: gdg-minecraft-linux.zip

@@ -1,0 +1,13 @@
+name = "GDG Minecraft"
+author = "GDG"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "dc301c4dc5c445dcc547180a91a170b8d1f85ef8f0361e23c7a6f40d9fadd1c7"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"
