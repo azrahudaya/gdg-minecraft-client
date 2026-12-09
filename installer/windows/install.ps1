@@ -11,10 +11,11 @@ $mcDir = Join-Path $env:APPDATA ".minecraft"
 
 Write-Host "=== GDG Minecraft installer ===" -ForegroundColor Cyan
 if (-not (Test-Path $mcDir)) {
-  throw "Folder .minecraft belum ada. Install Minecraft Launcher dan buka sekali dulu."
+  throw "Folder .minecraft belum ada. Install Minecraft Launcher atau TLauncher dan buka sekali dulu."
 }
-if (-not (Test-Path (Join-Path $mcDir "launcher_profiles.json"))) {
-  throw "Minecraft Launcher belum pernah dibuka. Buka launcher sekali, tutup, lalu jalankan installer ini lagi."
+$profilesFile = Join-Path $mcDir "launcher_profiles.json"
+if (-not (Test-Path $profilesFile)) {
+  [IO.File]::WriteAllText($profilesFile, '{"profiles":{},"settings":{},"version":3}', (New-Object System.Text.UTF8Encoding($false)))
 }
 
 function Get-JavaMajor($exe) {
@@ -86,6 +87,7 @@ try {
 
 Write-Host ""
 Write-Host "Selesai. Buka Minecraft Launcher, pilih profile GDG Minecraft $mcVersion." -ForegroundColor Green
+Write-Host "Di TLauncher: pilih versi fabric-loader-$loaderVersion-$mcVersion di dropdown." -ForegroundColor Green
 Write-Host "Server: mc-gdg.ajra.tech"
 Start-Sleep -Seconds 2
 exit 0

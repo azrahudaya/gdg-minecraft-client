@@ -39,7 +39,7 @@ Section "Install"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GDGMinecraft" "DisplayName" "GDG Minecraft client"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GDGMinecraft" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 
-  MessageBox MB_ICONINFORMATION "Selesai.$\r$\n$\r$\nBuka Minecraft Launcher, pilih profile GDG Minecraft 26.3, lalu join mc-gdg.ajra.tech"
+  MessageBox MB_ICONINFORMATION "Selesai.$\r$\n$\r$\nMinecraft Launcher: pilih profile GDG Minecraft 26.3.$\r$\nTLauncher: pilih versi fabric-loader-0.20.1-26.3 di dropdown.$\r$\n$\r$\nServer: mc-gdg.ajra.tech"
 SectionEnd
 
 Section "Uninstall"

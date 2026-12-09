@@ -9,9 +9,12 @@ BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo "=== GDG Minecraft installer ==="
 
-if [ ! -d "$MC_DIR" ] || [ ! -f "$MC_DIR/launcher_profiles.json" ]; then
-  echo "Folder .minecraft belum siap. Buka Minecraft Launcher sekali, tutup, lalu jalankan lagi."
+if [ ! -d "$MC_DIR" ]; then
+  echo "Folder .minecraft belum siap. Buka Minecraft Launcher atau TLauncher sekali, lalu jalankan lagi."
   exit 1
+fi
+if [ ! -f "$MC_DIR/launcher_profiles.json" ]; then
+  printf '{"profiles":{},"settings":{},"version":3}' > "$MC_DIR/launcher_profiles.json"
 fi
 
 java_major() {
@@ -79,4 +82,5 @@ PY
 
 echo ""
 echo "Selesai. Buka Minecraft Launcher, pilih profile GDG Minecraft $MC_VERSION."
+echo "Di TLauncher: pilih versi fabric-loader-$LOADER_VERSION-$MC_VERSION di dropdown."
 echo "Server: mc-gdg.ajra.tech"

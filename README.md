@@ -16,6 +16,8 @@ Server: `mc-gdg.ajra.tech`
 
 Step by step guide in Indonesian: https://join.ajra.tech/pack/TUTORIAL.txt
 
+TLauncher: run the installer, then pick `fabric-loader-0.20.1-26.3` from the version dropdown. TLauncher ignores launcher profiles but reads the same `.minecraft/mods` folder.
+
 Run the installer once, then open the Minecraft Launcher and pick the `GDG Minecraft 26.3` profile. The installer adds mods into `.minecraft`, so the pack updates on every re-run.
 
 ## What it installs
