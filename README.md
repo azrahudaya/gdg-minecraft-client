@@ -14,6 +14,8 @@ Server: `mc-gdg.ajra.tech`
 - Windows: [GDG-Minecraft-Setup.exe](https://github.com/azrahudaya/gdg-minecraft-client/releases/latest/download/GDG-Minecraft-Setup.exe)
 - Linux: [gdg-minecraft-linux.zip](https://github.com/azrahudaya/gdg-minecraft-client/releases/latest/download/gdg-minecraft-linux.zip)
 
+Step by step guide in Indonesian: https://join.ajra.tech/pack/TUTORIAL.txt
+
 Run the installer once, then open the Minecraft Launcher and pick the `GDG Minecraft 26.3` profile. The installer adds mods into `.minecraft`, so the pack updates on every re-run.
 
 ## What it installs

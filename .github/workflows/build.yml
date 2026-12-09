@@ -34,12 +34,6 @@ jobs:
           name: windows-setup
           path: installer/windows/GDG-Minecraft-Setup.exe
 
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: installer/windows/GDG-Minecraft-Setup.exe
-
   linux:
     runs-on: ubuntu-latest
     steps:
@@ -57,8 +51,21 @@ jobs:
           name: linux-zip
           path: gdg-minecraft-linux.zip
 
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          files: gdg-minecraft-linux.zip
+          path: artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          body: |
+            Windows installer and Linux package for the GDG Minecraft client.
+            Server: mc-gdg.ajra.tech
+            Guide: https://join.ajra.tech/pack/TUTORIAL.txt
+          files: |
+            artifacts/windows-setup/GDG-Minecraft-Setup.exe
+            artifacts/linux-zip/gdg-minecraft-linux.zip

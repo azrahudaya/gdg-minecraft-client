@@ -67,7 +67,8 @@ try:
     with open(path) as f:
         data = json.load(f)
     for key, prof in data.get("profiles", {}).items():
-        if key.startswith(f"fabric-loader-{loader}-{mc}"):
+        last = prof.get("lastVersionId", "")
+        if last.startswith(f"fabric-loader-{loader}-{mc}") or key.startswith(f"fabric-loader-{mc}"):
             prof["name"] = f"GDG Minecraft {mc}"
     with open(path, "w") as f:
         json.dump(data, f)

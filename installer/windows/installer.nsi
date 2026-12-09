@@ -12,6 +12,7 @@ VIAddVersionKey "ProductName" "GDG Minecraft"
 VIAddVersionKey "FileDescription" "Fabric client installer for the GDG Minecraft server"
 VIAddVersionKey "FileVersion" "1.0.0"
 VIAddVersionKey "ProductVersion" "1.0.0"
+VIAddVersionKey "LegalCopyright" "MIT, Azra Hudaya"
 
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME

@@ -71,7 +71,9 @@ try {
   $lp = Join-Path $mcDir "launcher_profiles.json"
   Copy-Item $lp "$lp.gdg-backup" -Force
   $obj = [IO.File]::ReadAllText($lp) | ConvertFrom-Json
-  $prof = $obj.profiles.PSObject.Properties | Where-Object { $_.Name -like "fabric-loader-$loaderVersion-$mcVersion*" } | Select-Object -First 1
+  $prof = $obj.profiles.PSObject.Properties | Where-Object {
+    $_.Value.lastVersionId -like "fabric-loader-$loaderVersion-$mcVersion*" -or $_.Name -like "fabric-loader-$mcVersion*"
+  } | Select-Object -First 1
   if ($prof) {
     $prof.Value | Add-Member -NotePropertyName name -NotePropertyValue "GDG Minecraft $mcVersion" -Force
     $json = $obj | ConvertTo-Json -Depth 30
